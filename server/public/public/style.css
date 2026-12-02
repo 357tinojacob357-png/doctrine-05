@@ -1,0 +1,80 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: #070d19; color: #f1f5f9; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px; background: #0f172a; border-bottom: 1px solid #1e293b; gap: 8px;
+}
+.btn-mode, .btn-save {
+  min-height: 44px; padding: 0 12px; border: none; border-radius: 10px;
+  font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.btn-mode.pause { background: #10b981; color: #052e16; }
+.btn-mode.lecture { background: #f59e0b; color: #271502; }
+.btn-save { background: #2563eb; color: #ffffff; }
+
+.timer-box { text-align: center; line-height: 1.2; }
+.timer-box span { font-size: 11px; color: #94a3b8; display: block; }
+.timer-box strong { font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: 0.5px; }
+
+.alert-banner {
+  background: #111c33; padding: 6px 10px; font-size: 11px; color: #cbd5e1;
+  border-bottom: 1px solid #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.viewport { flex: 1; position: relative; overflow-y: auto; }
+.tab-panel { display: none; height: 100%; padding: 10px; }
+.tab-panel.active { display: flex; flex-direction: column; gap: 10px; }
+
+.canvas-wrap { position: relative; flex: 1; min-height: 280px; border-radius: 12px; overflow: hidden; border: 1px solid #1e293b; }
+#mapCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.dispatch-overlay {
+  position: absolute; bottom: 8px; left: 8px; right: 8px;
+  background: rgba(7, 13, 25, 0.82); backdrop-filter: blur(4px);
+  border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px;
+  padding: 6px 9px; font-size: 11px; color: #e2e8f0; pointer-events: none;
+}
+
+.map-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.map-controls button, .card button, select {
+  min-height: 46px; border-radius: 10px; border: 1px solid #334155;
+  background: #131f38; color: #f8fafc; padding: 6px; font-size: 12px; font-weight: 600;
+}
+.map-controls button small { display: block; font-size: 10px; color: #94a3b8; font-weight: 400; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat-box {
+  background: #0f172a; border: 1px solid #1e293b; border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+.stat-box span { display: block; font-size: 12px; color: #94a3b8; }
+.stat-box strong { font-size: 20px; color: #38bdf8; }
+
+.card {
+  background: #0f172a; padding: 12px; border-radius: 12px; border: 1px solid #1e293b;
+  display: flex; flex-direction: column; gap: 10px; font-size: 13px;
+}
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sub-info { font-size: 12px; color: #94a3b8; border-top: 1px solid #1e293b; padding-top: 8px; }
+
+.bottom-nav {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: #0f172a; border-top: 1px solid #1e293b;
+}
+.nav-btn { min-height: 54px; background: none; border: none; color: #64748b; font-weight: 700; font-size: 13px; }
+.nav-btn.active { color: #38bdf8; border-top: 2px solid #38bdf8; background: rgba(56, 189, 248, 0.06); }
+
+.modal {
+  position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+}
+.modal.hidden { display: none; }
+.modal-card {
+  background: #0f172a; border: 1px solid #334155; border-radius: 16px;
+  padding: 20px; max-width: 360px; text-align: center; display: flex; flex-direction: column; gap: 12px;
+}
+.notice-text { font-size: 12px; color: #fbbf24; }
+.btn-pay {
+  min-height: 48px; background: #22c55e; color: #052e16;
+  font-weight: 800; border: none; border-radius: 10px; font-size: 15px;
+}
