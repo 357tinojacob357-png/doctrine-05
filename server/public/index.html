@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Doctrine 05 — Stratégie & Géopolitique</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Barre supérieure fixe : Lecture/Pause, Chronomètre 5h, Sauvegarde gratuite -->
+  <header class="topbar">
+    <button id="btnToggleMode" class="btn-mode pause">▶ Lecture</button>
+    <div class="timer-box">
+      <span id="modeBadge">PAUSE • Temps gelé</span>
+      <strong id="timerDisplay">05:00:00</strong>
+    </div>
+    <button id="btnSaveFree" class="btn-save">💾 Sauver</button>
+  </header>
+
+  <div id="alertBanner" class="alert-banner">
+    Tour <strong id="tourNum">1</strong> • Climat : <strong id="climateLabel">Tempéré (28%)</strong> • <span id="saveStatus">Sauvegarde gratuite active</span>
+  </div>
+
+  <main class="viewport">
+    <!-- ONGLET 1 : CARTE TACTIQUE RÉALISTE -->
+    <section id="tab-carte" class="tab-panel active">
+      <div class="canvas-wrap">
+        <canvas id="mapCanvas"></canvas>
+        <div id="dispatchOverlay" class="dispatch-overlay">
+          Situation stable. Appuie sur la carte pour cibler une zone, puis lance Lecture.
+        </div>
+      </div>
+
+      <div class="map-controls">
+        <button data-action="build_base">🏗️ Chantier<br><small>-20 Md€</small></button>
+        <button data-action="build_med">🏥 Pôle Médical<br><small>-18 Md€</small></button>
+        <button data-action="move_all">🧭 Manœuvre<br><small>Déployer</small></button>
+        <button data-action="strike_air">✈️ Frappe Air<br><small>Missiles</small></button>
+        <button data-action="strike_naval">🚢 Salve Navale<br><small>Artillerie</small></button>
+        <button data-action="weather_test">⛈️ Météo<br><small>Cycle</small></button>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : POLITIQUE, ÉCONOMIE, TECH & MÉDECINE -->
+    <section id="tab-politique" class="tab-panel">
+      <div class="grid-2">
+        <div class="stat-box"><span>Votes</span><strong id="valVotes">54%</strong></div>
+        <div class="stat-box"><span>Trésorerie</span><strong id="valMoney">135 Md€</strong></div>
+      </div>
+
+      <div class="card">
+        <label for="selectIdeology">Orientation idéologique</label>
+        <select id="selectIdeology">
+          <option value="Sociale">Sociale (Stabilité & Santé)</option>
+          <option value="Libérale">Libérale (Croissance & Tech)</option>
+          <option value="Souverainiste">Souverainiste (Armée & Défense)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <span>🛡️ Armée : <strong id="valArmy">45</strong>/100</span>
+          <button data-invest="army">+5 (-12 Md€)</button>
+        </div>
+        <div class="row-between">
+          <span>🔬 Technologie : <strong id="valTech">45</strong>/100</span>
+          <button data-invest="tech">+5 (-12 Md€)</button>
+        </div>
+        <div class="row-between">
+          <span>🧬 Recherche médicale : <strong id="valMed">42</strong>/100</span>
+          <button data-invest="med">+5 (-12 Md€)</button>
+        </div>
+        <div class="sub-info">Risque sanitaire actuel : <strong id="valHealthRisk">24%</strong></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : ALLIANCES, CLIMAT & CRISES ALÉATOIRES -->
+    <section id="tab-diplomatie" class="tab-panel">
+      <div class="card">
+        <div class="row-between">
+          <span>Alliance Nord : <strong id="valNorth">Accord (+35)</strong></span>
+          <button data-diplo="north">Négocier</button>
+        </div>
+        <div class="row-between">
+          <span>Alliance Est : <strong id="valEast">Tension (-25)</strong></span>
+          <button data-diplo="east">Apaiser</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Climat & Crise en cours</h3>
+        <p id="crisisText">Aucune crise majeure. Surveillance météorologique et frontalière active.</p>
+        <div class="grid-2">
+          <button data-crisis="relief">Plan d'urgence (-10 Md€)</button>
+          <button data-crisis="security">Mobilisation (+Armée)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="carte">🗺️ Carte</button>
+    <button class="nav-btn" data-tab="politique">🏛️ Politique</button>
+    <button class="nav-btn" data-tab="diplomatie">🌐 Crises</button>
+  </nav>
+
+  <!-- MODALE RECHARGE 3,00 € POUR +5H -->
+  <div id="paywallModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Solde de 5 heures épuisé</h2>
+      <p>Ta partie a été <strong>sauvegardée gratuitement</strong>. Débloque 5 heures supplémentaires en mode Lecture pour poursuivre la campagne.</p>
+      <p id="stripeNotice" class="notice-text"></p>
+      <button id="btnPay3Eur" class="btn-pay">Débloquer +5h pour 3,00 €</button>
+    </div>
+  </div>
+
+  <script src="/game.js"></script>
+</body>
+</html>
